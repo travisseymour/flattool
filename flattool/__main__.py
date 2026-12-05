@@ -164,7 +164,7 @@ def search(
         _, app_name, _, app_id, _ = tui.selected_app
         if assumeyes:
             try:
-                os.execvp("flatpak", ["flatpak", "install", "-y", app_id])
+                os.execvp("flatpak", ["flatpak", "install", "--user", "-y", app_id])
             except FileNotFoundError:
                 print("Error: flatpak command not found.")
                 sys.exit(1)
@@ -175,7 +175,7 @@ def search(
             confirm = input(f"Install '{app_name}' ({app_id})? (Y/n): ")
             if not confirm.strip().lower().startswith("n"):
                 try:
-                    os.execvp("flatpak", ["flatpak", "install", "-y", app_id])
+                    os.execvp("flatpak", ["flatpak", "install", "--user", "-y", app_id])
                 except FileNotFoundError:
                     print("Error: flatpak command not found.")
                     sys.exit(1)

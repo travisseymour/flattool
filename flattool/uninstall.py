@@ -133,7 +133,7 @@ def run_uninstall(filter_term: str = "", assume_yes: bool = False):
         if assume_yes:
             # Non-interactive uninstall
             try:
-                os.execvp("flatpak", ["flatpak", "uninstall", "-y", app_id])
+                os.execvp("flatpak", ["flatpak", "uninstall", "--user", "-y", app_id])
             except FileNotFoundError:
                 print("Error: flatpak command not found.")
                 sys.exit(1)
@@ -144,7 +144,7 @@ def run_uninstall(filter_term: str = "", assume_yes: bool = False):
             confirm = input(f"Uninstall '{app_name}' ({app_id})? (Y/n): ")
             if not confirm.strip().lower().startswith("n"):
                 try:
-                    os.execvp("flatpak", ["flatpak", "uninstall", "-y", app_id])
+                    os.execvp("flatpak", ["flatpak", "uninstall", "--user", "-y", app_id])
                 except FileNotFoundError:
                     print("Error: flatpak command not found.")
                     sys.exit(1)
